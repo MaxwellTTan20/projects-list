@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<h1>{{ page.title }}</h1>
+<div class="card-meta">{% if page.date %}<span class="card-date">{{ page.date | date: "%B %Y" }}</span>{% endif %}{% include difficulty.html value=page.difficulty %}</div>
+{% include project-tags.html type=page.type skills=page.skills %}
+{% include carousel.html %}
+{{ content }}

@@ -1,0 +1,51 @@
+{%- comment -%} Usage: {% include carousel.html %} {%- endcomment -%}
+{%- assign slug = page.name | remove: ".md" -%}
+{%- assign prefix = "/assets/projects/" | append: slug | append: "/" -%}
+{%- assign files = site.static_files | where_exp: "f", "f.path contains prefix" | sort: "path" -%}
+{%- assign extra = page.media | default: empty -%}
+{%- assign total = 0 -%}
+<div class="carousel">
+  <div class="carousel-track">
+    {%- for f in files -%}
+      {%- assign ext = f.extname | downcase -%}
+      {%- if "|.jpg|.jpeg|.png|.gif|.webp|.svg|.avif|" contains ext -%}
+        {%- include carousel-slide.html image=f.path -%}{%- assign total = total | plus: 1 -%}
+      {%- elsif "|.mp4|.webm|.mov|.m4v|" contains ext -%}
+        {%- include carousel-slide.html video=f.path -%}{%- assign total = total | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for m in extra -%}
+      {%- include carousel-slide.html image=m.image video=m.video poster=m.poster youtube=m.youtube caption=m.caption -%}{%- assign total = total | plus: 1 -%}
+    {%- endfor -%}
+  </div>
+  {%- if total > 1 -%}
+  <button class="carousel-btn carousel-prev" aria-label="Previous" type="button">&#8249;</button>
+  <button class="carousel-btn carousel-next" aria-label="Next" type="button">&#8250;</button>
+  <div class="carousel-dots"></div>
+  {%- endif -%}
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var track = root.querySelector('.carousel-track');
+  var slides = track.children;
+  var dotsEl = root.querySelector('.carousel-dots');
+  if (!dotsEl) return;
+  var dots = [];
+  function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+  for (var i = 0; i < slides.length; i++) {
+    (function (i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'carousel-dot'; d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      d.onclick = function () { go(i); };
+      dotsEl.appendChild(d); dots.push(d);
+    })(i);
+  }
+  function update() { var c = idx(); dots.forEach(function (d, i) { d.classList.toggle('active', i === c); }); }
+  track.addEventListener('scroll', update);
+  root.querySelector('.carousel-prev').onclick = function () { go(Math.max(0, idx() - 1)); };
+  root.querySelector('.carousel-next').onclick = function () { go(Math.min(slides.length - 1, idx() + 1)); };
+  update();
+})();
+</script>

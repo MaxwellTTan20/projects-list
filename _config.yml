@@ -1,0 +1,34 @@
+theme: jekyll-theme-minimal
+title: Maxwell Tan
+description: STEM/Engineering projects in software and hardware
+url: "https://maxwellttan20.github.io"
+baseurl: "/projects-list"
+
+# ---- Sidebar ----
+profile_pic: /assets/images/sidebar/profile-pic.jpeg
+
+# >>> PUT YOUR LINKS HERE (replace each url). Icons available: linkedin, instagram, camera, mail
+sidebar_links:
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/maxwell-tan-810116252/
+  - label: Instagram
+    icon: instagram
+    url: https://www.instagram.com/mixxlto/
+  - label: Email
+    icon: mail
+    url: mailto:mtan30@uchicago.edu
+  - label: "BONUS: My Photography Portfolio!"
+    icon: camera
+    url: https://maxwelltan.org/
+
+
+# >>> SIDEBAR NOTE: the boxed text under the links. Edit it freely; delete the line to hide the box.
+sidebar_note_button: "Read more about my works"   # text on the dropdown button
+sidebar_note: "Aside from the more serious projects I've worked on, you may notice several of my works involve fitness or physical displays. That is because I believe technology to be the most impactful when applied in unexpected, interdisciplinary fields! Bodybuilding is one of my favorite hobbies, and I am passionate about using science/technology to make the activity more accessible to everyone. I also believe that science constantly offers a sense of natural beauty that we can capture and admire through technology. Ultimately, I hope to someday create products that help people live better lives and inspire them to appreciate the wonder of science."
+
+# Files that are not part of the published site
+exclude:
+  - serve.sh
+  - dev-server.mjs
+  - _originals

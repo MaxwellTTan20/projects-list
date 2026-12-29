@@ -1,0 +1,6 @@
+{%- comment -%} Usage: {% include project-tags.html type=page.type skills=page.skills %}  (type may be a single value or a list) {%- endcomment -%}
+{%- assign types = include.type | join: "," | split: "," -%}
+<div class="tags">
+  {%- for t in types -%}<span class="tag tag-type tag-{{ t | strip | downcase }}">{{ t | strip }}</span>{%- endfor -%}
+  {%- for skill in include.skills -%}<span class="tag tag-skill">{{ skill }}</span>{%- endfor -%}
+</div>

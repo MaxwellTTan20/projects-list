@@ -1,0 +1,82 @@
+---
+---
+
+@import "jekyll-theme-minimal";
+
+img { max-width: 100%; border-radius: 8px; }
+a { color: #376adf; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; }
+
+/* Project cards */
+.project-grid { display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+.project-card { display: flex; align-items: stretch; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; background: #fff; transition: box-shadow .15s, transform .15s; }
+.project-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
+/* Cover image: fixed width, height capped at 4/3 of the width (3:4 portrait), extra is cropped */
+.project-card { --cover-w: 220px; }
+.project-card img { flex: 0 0 var(--cover-w); width: var(--cover-w); min-height: 140px; max-height: calc(var(--cover-w) * 4 / 3); object-fit: cover; border-radius: 0; display: block; }
+.card-body { flex: 1; padding: 12px 16px; min-width: 0; }
+.card-body h3 { margin: 0 0 10px; font-size: 1.1em; }
+.card-body p { margin: 0 0 8px; font-size: .9em; color: #555; }
+@media (max-width: 480px) { .project-card { flex-direction: column; } .project-card img { width: 100%; flex-basis: auto; height: 150px; max-height: none; } }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.tag { font-size: .75em; padding: 2px 9px; border-radius: 999px; line-height: 1.6; }
+.tag-skill { background: #eef2fb; color: #2a4fa8; }
+.tag-type { color: #fff; font-weight: 600; background: #666; }
+.tag-hardware { background: #d9730d; }
+.tag-software { background: #376adf; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 12px 0 16px; }
+.filter-group { display: flex; align-items: center; gap: 8px; font-size: .8em; font-weight: 600; color: #777; text-transform: uppercase; }
+.filter-group select { font: inherit; font-size: 1.05em; text-transform: none; font-weight: 500; color: #333; padding: 5px 28px 5px 10px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+.filter-group select:hover, .filter-group select:focus { border-color: #376adf; outline: none; }
+
+/* Status badge (top corner of card) + date */
+.project-card { position: relative; }
+.status-badge { display: inline-block; margin: -4px 0 8px; font-size: .7em; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.status-current { background: #1e9e5a; }
+.status-past { background: #8a8f98; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.card-date { font-size: .8em; color: #888; }
+.difficulty { font-size: .72em; font-weight: 600; padding: 2px 9px; border-radius: 4px; border: 1px solid; }
+.difficulty strong { color: inherit; font-weight: 700; }
+.difficulty-easy { color: #187a44; background: #e6f6ed; border-color: #1e9e5a; }
+.difficulty-medium { color: #b25a00; background: #fff1e0; border-color: #e8820c; }
+.difficulty-hard { color: #b3261e; background: #fdeaea; border-color: #d93025; }
+
+/* Media carousel (project pages) */
+.carousel { position: relative; margin: 16px 0; }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; background: #111; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; position: relative; display: flex; flex-direction: column; justify-content: center; }
+.carousel-slide img, .carousel-slide video { width: 100%; max-height: 480px; object-fit: contain; border-radius: 0; display: block; background: #111; }
+.carousel-slide iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.carousel-slide figcaption { background: #f4f4f4; color: #444; font-size: .85em; padding: 6px 12px; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.carousel-btn:hover { background: rgba(0,0,0,.8); }
+.carousel-prev { left: 8px; } .carousel-next { right: 8px; }
+.carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.carousel-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #ccc; cursor: pointer; }
+.carousel-dot.active { background: #376adf; }
+
+/* Sidebar */
+.profile-pic { display: block; width: 150px; height: 150px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin: 0 0 14px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.sidebar-links { list-style: none; padding: 0; margin: 14px 0; }
+.sidebar-links li { margin: 0 0 8px; }
+.sidebar-links a { display: inline-flex; align-items: center; gap: 8px; color: #555; font-weight: 500; }
+.sidebar-links a:hover { color: #376adf; }
+.sidebar-links .icon { flex: none; }
+
+.sidebar-details { margin: 16px 0; }
+.sidebar-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: pointer; user-select: none; padding: 8px 12px; background: #376adf; color: #fff; font-size: .85em; font-weight: 600; border-radius: 8px; }
+.sidebar-details summary::-webkit-details-marker { display: none; }
+.sidebar-details summary::after { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.sidebar-details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.sidebar-details summary:hover { background: #2a55b8; }
+.sidebar-note { margin: 8px 0 0; padding: 12px 14px; background: #eef2fb; border: 1px solid #c9d6f5; border-left: 4px solid #376adf; border-radius: 8px; color: #2a4fa8; font-size: .85em; line-height: 1.5; }
+
+/* Credit line flows at the end of the sidebar (instead of being pinned to the bottom, where it covered the note) */
+header footer { position: static; float: none; width: auto; margin-top: 18px; }
+@media (min-width: 961px) { header { max-height: calc(100vh - 40px); overflow-y: auto; } }

@@ -1,0 +1,16 @@
+<figure class="carousel-slide">
+  {%- if include.image -%}
+    <img src="{{ include.image | relative_url }}" alt="{{ include.caption | default: page.title }}" loading="lazy">
+  {%- elsif include.video -%}
+    <video controls playsinline preload="metadata"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %}>
+      <source src="{{ include.video | relative_url }}">
+    </video>
+  {%- elsif include.youtube -%}
+    {%- assign yt = include.youtube -%}
+    {%- if yt contains "v=" -%}{%- assign yt = yt | split: "v=" | last | split: "&" | first -%}
+    {%- elsif yt contains "youtu.be/" -%}{%- assign yt = yt | split: "youtu.be/" | last | split: "?" | first -%}{%- endif -%}
+    <iframe src="https://www.youtube.com/embed/{{ yt }}" title="{{ include.caption | default: page.title }}" loading="lazy" allowfullscreen
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  {%- endif -%}
+  {%- if include.caption -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}
+</figure>
